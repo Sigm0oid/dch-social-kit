@@ -1,0 +1,42 @@
+/* Street Grit (base) — torn yellow paper, halftone dots, skewed poster type. PSG Handball / NBA hype graphics.
+   Photo: black & white, high contrast, navy multiply so it sinks into the background. */
+
+.post { --bg: var(--navy); }
+
+/* photo treatment */
+.photo img { filter: grayscale(1) contrast(1.35) brightness(.95); }
+.has-photo .photo::after {
+  background: linear-gradient(180deg, rgba(11,30,85,.1) 0%, rgba(11,30,85,.5) 45%, var(--navy) 82%);
+}
+.has-photo .photo { background: var(--navy); }
+.has-photo .photo img { mix-blend-mode: luminosity; opacity: .9; }
+
+/* halftone + grain */
+.fx1 { background-image: radial-gradient(var(--yellow) 1.3px, transparent 1.6px); background-size: 9px 9px; opacity: .16;
+  -webkit-mask-image: linear-gradient(160deg, #000 20%, transparent 70%); mask-image: linear-gradient(160deg, #000 20%, transparent 70%); }
+.fx2 { background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px); background-size: 4px 4px; mix-blend-mode: overlay; }
+
+/* torn yellow strip top-left */
+.fx3 { inset: auto; left: -20px; top: -20px; width: 560px; height: 230px; background: var(--yellow);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 96% 68%, 100% 78%, 95% 100%, 80% 92%, 66% 100%, 52% 90%, 38% 100%, 22% 91%, 10% 99%, 0 90%);
+  transform: rotate(-3deg); z-index: 1; }
+.no-photo .fx3 { width: 1200px; height: 30%; transform: none; left: -40px; }
+
+/* top row sits on the yellow strip */
+.top { color: var(--navy); }
+.club { font-weight: 700; }
+.logo { outline: 4px solid var(--yellow); outline-offset: -2px; background: #fff; }
+
+/* content */
+.kicker { color: var(--yellow); }
+.tag { transform: skew(-10deg); }
+.title { transform: skew(-6deg); transform-origin: left bottom; text-shadow: 6px 6px 0 var(--navy-deep); }
+.score { transform: skew(-6deg); color: var(--white); text-shadow: 8px 8px 0 var(--yellow); }
+.vs { color: var(--yellow); }
+.meta > span { border-color: var(--yellow); background: rgba(6,20,63,.55); }
+.cta { background: var(--yellow); transform: skew(-10deg); }
+.bottom { color: rgba(255,255,255,.7); }
+.stamp { font-weight: 700; color: var(--yellow); }
+
+/* no photo: title on yellow block → navy text */
+.no-photo .kicker { color: var(--navy); }

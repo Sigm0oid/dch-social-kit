@@ -1,0 +1,11 @@
+{
+  "type": "match-women",
+  "photo": "photos/sample-team.jpg",
+  "focus": "center",
+  "competition": "CELTIC CUP",
+  "stage": "SEMI FINAL",
+  "opponent": "EDINBURGH",
+  "date": "SAT 21.02",
+  "time": "16:00",
+  "venue": "GLASGOW"
+}

@@ -1,0 +1,45 @@
+/* Zine — photocopy collage on paper: tilted cut-out photo, masking tape, marker highlights, typewriter captions.
+   Photo: harsh xerox black & white with halftone, taped into a frame so any photo looks "pasted in". */
+
+.post { --bg: var(--paper); --ink: var(--navy-deep); --accent: var(--yellow); }
+
+/* paper texture + photocopy noise */
+.fx1 { background:
+  radial-gradient(rgba(0,0,0,.07) 1px, transparent 1px) 0 0/3px 3px,
+  linear-gradient(90deg, rgba(0,0,0,.03), transparent 30%, transparent 70%, rgba(0,0,0,.05)); }
+
+/* photo becomes a pasted cut-out */
+.has-photo .photo { inset: 150px 40px auto 90px; height: 40%; transform: rotate(-2.5deg); background: #fff; padding: 16px 16px 60px;
+  box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+.size-story.has-photo .photo { height: 38%; }
+.has-photo .photo img { filter: grayscale(1) contrast(1.7) brightness(1.05); }
+.has-photo .photo::after { inset: 16px 16px 60px; background:
+  radial-gradient(rgba(6,20,63,.6) 1px, transparent 1.4px) 0 0/5px 5px; mix-blend-mode: multiply; opacity: .5; }
+/* masking tape strips */
+.fx2 { inset: auto; }
+.has-photo .fx2 { inset: 120px auto auto 60px; width: 230px; height: 56px; background: rgba(245,212,0,.85); transform: rotate(-24deg);
+  box-shadow: 0 2px 4px rgba(0,0,0,.15); z-index: 2; }
+.has-photo .fx3 { inset: 118px 60px auto auto; width: 230px; height: 56px; background: rgba(245,212,0,.85); transform: rotate(18deg);
+  box-shadow: 0 2px 4px rgba(0,0,0,.15); z-index: 2; }
+/* no photo: a big marker scribble block instead */
+.no-photo .fx3 { inset: 160px 40px auto 60px; height: 44%; background:
+  repeating-linear-gradient(-8deg, var(--yellow) 0 34px, transparent 34px 40px); opacity: .9; transform: rotate(-1.5deg); }
+
+.top { padding: 40px var(--pad); }
+.club { font-family: var(--font-mono); color: var(--navy-deep); }
+.logo { filter: grayscale(1) contrast(1.3); mix-blend-mode: multiply; border-radius: 0; width: 100px; height: 100px; }
+
+/* marker-highlighted type */
+.body { gap: 18px; }
+.kicker { color: var(--navy-deep); background: var(--yellow); padding: 8px 12px 6px; letter-spacing: .2em; font-weight: 700; }
+.tag { background: var(--navy-deep); color: var(--paper); font-family: var(--font-mono); transform: rotate(1.5deg); }
+.title { color: var(--navy-deep); font-size: 164px; }
+.title.sm { font-size: 92px; }
+.vs { color: var(--navy-deep); font-family: var(--font-mono); font-size: .25em; letter-spacing: .3em; vertical-align: middle; border: 3px solid; padding: 10px 12px 6px; }
+.score { color: var(--navy-deep); background: var(--yellow); padding: 10px 24px 0; line-height: .9; }
+.meta { font-family: var(--font-mono); font-size: 26px; letter-spacing: .1em; gap: 10px; text-transform: uppercase; }
+.meta > span { border: 2px solid var(--navy-deep); background: var(--white); margin-right: 8px; }
+.text { color: var(--navy-deep); font-family: var(--font-mono); font-size: 28px; line-height: 1.35; }
+.cta { background: var(--navy-deep); color: var(--yellow); font-family: var(--font-mono); letter-spacing: .2em; }
+.bottom { color: var(--navy-deep); border-top: 3px dashed var(--navy-deep); margin: 0 var(--pad); padding-left: 0; padding-right: 0; }
+.stamp { border: 3px solid var(--navy-deep); padding: 8px 12px 6px; transform: rotate(-6deg); font-weight: 700; }

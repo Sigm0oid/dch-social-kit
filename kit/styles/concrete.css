@@ -1,0 +1,43 @@
+/* Concrete — brutalist: raw grey-navy wall, outlined type bleeding off the edge, hazard stripe, mono labels. Nike/Adidas grit campaigns.
+   Photo: desaturated, cropped into a hard rectangle with a thick yellow rule, like a poster bolted to the wall. */
+
+.post { --bg: #1a2240; --ink: var(--white); --accent: var(--yellow); }
+
+/* concrete texture */
+.fx1 { background:
+  radial-gradient(ellipse 600px 500px at 20% 10%, rgba(255,255,255,.08), transparent 70%),
+  radial-gradient(ellipse 500px 700px at 90% 80%, rgba(0,0,0,.35), transparent 70%),
+  repeating-linear-gradient(3deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px),
+  radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0/5px 5px; }
+/* hazard stripe */
+.fx2 { inset: auto 0 0 0; height: 26px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 30px, #1a2240 30px 60px); }
+/* ghost word down the right edge */
+.fx3 { inset: 0 -30px auto auto; width: 200px; }
+.fx3::before { content: "DCH"; position: absolute; right: 0; top: 150px; font: 400 420px/.8 var(--font-display); color: transparent;
+  -webkit-text-stroke: 3px rgba(255,255,255,.14); writing-mode: vertical-rl; letter-spacing: -.02em; }
+
+/* photo as bolted rectangle */
+.has-photo .photo { inset: 160px 60px auto 60px; height: 36%; border: 10px solid var(--yellow); background: #1a2240; }
+.size-story.has-photo .photo { height: 34%; }
+.has-photo .photo img { filter: grayscale(.85) contrast(1.25) brightness(.9); }
+.has-photo .photo::after { background: linear-gradient(180deg, transparent 50%, rgba(26,34,64,.85)); }
+
+.top { padding: 40px 60px; }
+.club { color: var(--yellow); }
+.logo { border-radius: 0; border: 4px solid var(--white); }
+
+/* type */
+.body { left: 0; right: 0; padding: 0 60px; gap: 16px; bottom: 150px; }
+.kicker { color: var(--white); font-weight: 400; }
+.kicker::before { content: "■ "; color: var(--yellow); }
+.tag { background: transparent; color: var(--yellow); border: 4px solid var(--yellow); font-family: var(--font-mono); letter-spacing: .25em; }
+.title { font-size: 176px; margin-left: -8px; color: transparent; -webkit-text-stroke: 4px var(--white); letter-spacing: -.02em; }
+.title.sm { font-size: 104px; -webkit-text-stroke: 3px var(--white); }
+.title .vs { color: var(--yellow); -webkit-text-stroke: 0; }
+.score { color: var(--white); font-size: 340px; margin-left: -10px; }
+.meta { font-family: var(--font-mono); font-size: 26px; letter-spacing: .12em; }
+.meta > span { border: 0; border-top: 4px solid var(--yellow); padding: 14px 24px 0 0; margin-right: 24px; }
+.text { font-family: var(--font-mono); font-size: 26px; line-height: 1.4; text-transform: none; }
+.cta { background: var(--yellow); color: #1a2240; font-family: var(--font-mono); letter-spacing: .2em; }
+.bottom { padding: 44px 60px; }
+.stamp { font-weight: 700; color: var(--yellow); }

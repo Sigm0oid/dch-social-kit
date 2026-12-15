@@ -1,0 +1,11 @@
+{
+  "type": "match-men",
+  "photo": "photos/sample-player.jpg",
+  "focus": "top",
+  "competition": "CELTIC CUP",
+  "stage": "SEMI FINAL",
+  "opponent": "KELVINSIDE",
+  "date": "SAT 21.02",
+  "time": "10:00",
+  "venue": "GLASGOW"
+}

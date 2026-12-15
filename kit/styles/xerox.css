@@ -1,0 +1,35 @@
+/* Xerox — two-ink photocopy: yellow paper, blown-out black & white photo full bleed, navy blocks, scan lines. Punk flyer energy.
+   Photo: pushed to near-threshold so it becomes a graphic shape; any photo (even phone snaps) looks intentional. */
+
+.post { --bg: var(--yellow); --ink: var(--navy-deep); --accent: var(--navy-deep); }
+
+/* photo: hard threshold, multiplied into yellow */
+.has-photo .photo { background: var(--yellow); }
+.photo img { filter: grayscale(1) contrast(4.5) brightness(1.15); mix-blend-mode: multiply; }
+.has-photo .photo::after { background:
+  linear-gradient(180deg, transparent 40%, rgba(245,212,0,.75) 62%, var(--yellow) 78%),
+  repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 4px); }
+
+/* copier artefacts: streak + skewed black band */
+.fx1 { background: repeating-linear-gradient(0deg, rgba(6,20,63,.06) 0 1px, transparent 1px 4px); }
+.fx2 { inset: 0 auto 0 0; width: 22px; background: linear-gradient(180deg, transparent, rgba(6,20,63,.35) 30%, rgba(6,20,63,.1) 60%, transparent); }
+.fx3 { inset: auto 0 0 0; height: 46%; background: var(--navy-deep); clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); }
+.no-photo .fx3 { height: 74%; }
+
+.top { color: var(--navy-deep); }
+.logo { filter: grayscale(1) contrast(1.4); mix-blend-mode: multiply; border-radius: 0; }
+
+/* type: navy on yellow above the band, yellow on navy inside it */
+.body { bottom: 100px; gap: 18px; color: var(--yellow); }
+.kicker { color: var(--navy-deep); background: var(--yellow); padding: 8px 12px 6px; display: inline-block; }
+.tag { background: var(--yellow); color: var(--navy-deep); font-family: var(--font-mono); letter-spacing: .25em; }
+.title { color: var(--yellow); font-size: 180px; letter-spacing: .01em; }
+.title.sm { font-size: 96px; }
+.vs { color: var(--white); }
+.score { color: var(--yellow); text-shadow: 10px 0 0 var(--white); }
+.meta { font-family: var(--font-mono); font-size: 26px; letter-spacing: .12em; }
+.meta > span { border: 3px solid var(--yellow); color: var(--yellow); }
+.text { color: var(--yellow); font-family: var(--font-mono); font-size: 26px; line-height: 1.4; text-transform: none; }
+.cta { background: var(--yellow); color: var(--navy-deep); font-family: var(--font-mono); letter-spacing: .2em; }
+.bottom { color: var(--yellow); }
+.stamp { border: 3px solid var(--yellow); padding: 8px 12px 6px; font-weight: 700; }

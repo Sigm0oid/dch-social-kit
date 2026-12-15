@@ -1,0 +1,55 @@
+/* Spray — stencil letters, yellow overspray, paint drips, tape. Terrace / street-art matchday posters.
+   Photo: navy duotone (screen blend), so it glows out of the wall instead of sitting on top. */
+
+.post { --bg: var(--navy-deep); }
+
+/* duotone photo */
+.has-photo .photo { background: var(--navy-deep); }
+.photo img { filter: grayscale(1) contrast(1.5) brightness(.85); mix-blend-mode: screen; opacity: .8; }
+.has-photo .photo::after { background: linear-gradient(180deg, transparent 30%, var(--navy-deep) 85%); }
+
+/* overspray blobs */
+.fx1 { background:
+  radial-gradient(ellipse 420px 300px at 18% 70%, rgba(245,212,0,.55), transparent 65%),
+  radial-gradient(ellipse 260px 200px at 85% 20%, rgba(30,155,224,.35), transparent 70%),
+  radial-gradient(ellipse 900px 240px at 50% 102%, rgba(245,212,0,.3), transparent 70%);
+  filter: blur(6px); }
+/* splatter dots */
+.fx2 { background-image:
+  radial-gradient(circle at 12% 62%, var(--yellow) 0 9px, transparent 10px),
+  radial-gradient(circle at 20% 78%, var(--yellow) 0 5px, transparent 6px),
+  radial-gradient(circle at 27% 58%, var(--yellow) 0 4px, transparent 5px),
+  radial-gradient(circle at 8% 80%, var(--yellow) 0 6px, transparent 7px),
+  radial-gradient(circle at 33% 72%, var(--yellow) 0 3px, transparent 4px),
+  radial-gradient(circle at 88% 14%, var(--sky) 0 5px, transparent 6px),
+  radial-gradient(circle at 92% 24%, var(--sky) 0 3px, transparent 4px),
+  radial-gradient(circle at 80% 9%, var(--sky) 0 4px, transparent 5px),
+  radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, auto, auto, auto, auto, 3px 3px; }
+/* drips under the top edge */
+.fx3 { inset: 0 0 auto 0; height: 60px; background:
+  linear-gradient(var(--yellow), var(--yellow)) 60px 0/18px 46px no-repeat,
+  linear-gradient(var(--yellow), var(--yellow)) 92px 0/10px 28px no-repeat,
+  linear-gradient(var(--yellow), var(--yellow)) 300px 0/14px 60px no-repeat,
+  linear-gradient(var(--yellow), var(--yellow)) 330px 0/8px 22px no-repeat,
+  linear-gradient(var(--yellow), var(--yellow)) 700px 0/16px 38px no-repeat,
+  linear-gradient(var(--yellow), var(--yellow)) 0 0/100% 14px no-repeat; }
+
+.top { padding-top: 50px; }
+.club { color: var(--yellow); }
+.logo { box-shadow: 0 0 0 6px var(--navy-deep), 0 0 0 10px var(--yellow); }
+
+/* stencil-ish type: letter-spaced, cut with a hairline gap, soft overspray halo */
+.kicker { color: var(--sky); }
+.tag { background: var(--white); color: var(--navy-deep); transform: rotate(-2deg); font-family: var(--font-mono); letter-spacing: .2em;
+  box-shadow: 0 0 0 4px rgba(255,255,255,.3); }
+.title { color: var(--yellow); letter-spacing: .02em; text-shadow: 0 0 22px rgba(245,212,0,.55), 0 0 2px rgba(245,212,0,.9);
+  -webkit-text-stroke: 1px rgba(6,20,63,.6); }
+.title::after { content: ""; display: block; width: 100%; height: 0; }
+.vs { color: var(--white); text-shadow: none; -webkit-text-stroke: 0; }
+.score { color: var(--yellow); text-shadow: 0 0 30px rgba(245,212,0,.6); }
+.meta > span { border: 0; background: var(--white); color: var(--navy-deep); margin-right: 8px; transform: rotate(-1deg); }
+.meta > span:nth-child(2n) { transform: rotate(1.2deg); }
+.text { color: var(--white); }
+.cta { background: var(--yellow); color: var(--navy-deep); transform: rotate(-1.5deg); }
+.bottom span { opacity: .7; }

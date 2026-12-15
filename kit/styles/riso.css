@@ -1,0 +1,37 @@
+/* Riso — risograph print: navy + yellow inks on paper, misregistered overprint, grain. Fanzine / indie matchday prints.
+   Photo: turned into a single navy ink layer that multiplies into the paper, so it prints like the type does. */
+
+.post { --bg: #f1ead8; --ink: var(--navy); --accent: #ffcf00; }
+
+/* photo as a navy ink layer, slightly off-register copy in yellow via drop-shadow */
+.has-photo .photo { background: var(--bg); }
+.photo img { filter: grayscale(1) contrast(1.6) brightness(1.1) sepia(1) hue-rotate(190deg) saturate(2.6); mix-blend-mode: multiply; opacity: .95; }
+.has-photo .photo::after { background:
+  linear-gradient(180deg, transparent 35%, rgba(241,234,216,.6) 60%, #f1ead8 82%),
+  radial-gradient(rgba(11,30,85,.35) 1px, transparent 1.3px) 0 0/4px 4px; mix-blend-mode: normal; }
+
+/* ink grain + paper fibre */
+.fx1 { background-image: radial-gradient(rgba(11,30,85,.18) 1px, transparent 1px); background-size: 3px 3px; opacity: .7; mix-blend-mode: multiply; }
+/* big yellow ink block, misregistered 10px from a navy outline */
+.fx2 { inset: auto 0 0 0; height: 58%; background: var(--accent); mix-blend-mode: multiply;
+  clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); transform: translate(10px, 8px); opacity: .95; }
+.no-photo .fx2 { height: 64%; }
+.fx3 { inset: auto 0 0 0; height: 58%; border-top: 6px solid var(--navy); clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); mix-blend-mode: multiply; opacity: .9; }
+.no-photo .fx3 { height: 64%; }
+
+.top { color: var(--navy); }
+.club { font-weight: 700; }
+.logo { mix-blend-mode: multiply; filter: contrast(1.2); }
+
+/* overprinted type: navy over yellow with a yellow misregistration ghost */
+.body { gap: 20px; bottom: 110px; }
+.kicker { color: var(--navy); background: #f1ead8; padding: 8px 12px 6px; }
+.tag { background: var(--navy); color: #ffcf00; }
+.title { color: var(--navy); text-shadow: -8px 6px 0 rgba(255,207,0,.9); mix-blend-mode: multiply; }
+.vs { color: var(--navy); text-shadow: none; opacity: .55; }
+.score { color: var(--navy); text-shadow: -12px 8px 0 rgba(255,207,0,1); mix-blend-mode: multiply; }
+.meta > span { border: 4px solid var(--navy); color: var(--navy); background: transparent; }
+.text { color: var(--navy); font-weight: 700; opacity: 1; }
+.cta { background: var(--navy); color: #ffcf00; }
+.bottom { color: var(--navy); }
+.stamp { font-weight: 700; }
